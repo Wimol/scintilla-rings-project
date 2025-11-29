@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ติดต่อเรา |SCINTILLA</title>
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+</head>
+<body>
+    <header>
+        <div class="logo">SCINTILLA</div>
+        <nav>
+            <a href="index.html" class="nav-button">หน้าหลัก</a>
+            <a href="featured.html" class="nav-button">สินค้าแนะนำ</a> 
+            <a href="promo.html" class="nav-button">สินค้าโปรโมชั่น</a>
+            <a href="contact.html" class="nav-button active">ติดต่อเรา</a>
+        </nav>
+    </header>
+
+    <section class="main-content">
+        <h2>📞 ติดต่อเรา</h2>
+        <p style="font-size: 1.2em; color:#9b72a9;">โปรดกรอกข้อมูลและข้อความของคุณ ทีมงานจะติดต่อกลับโดยเร็วที่สุด</p>
+        
+        <div class="contact-form-container">
+            <form id="contactForm" onsubmit="return handleFormSubmit(event)">
+                
+                <div class="form-group">
+                    <label for="name">ชื่อ-นามสกุล:</label>
+                    <input type="text" id="name" name="name" required placeholder="ชื่อของคุณ">
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">เบอร์โทรศัพท์:</label>
+                    <input type="tel" id="phone" name="phone" required placeholder="0XX-XXX-XXXX">
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">คำอธิบาย/ข้อความ:</label>
+                    <textarea id="message" name="message" required placeholder="ต้องการสอบถามเกี่ยวกับสินค้า/ขนาดแหวน หรือบริการใดเป็นพิเศษ?"></textarea>
+                </div>
+                
+                <button type="submit" class="submit-button">ส่งข้อความ</button>
+            </form>
+        </div>
+        
+    </section>
+
+    <footer>
+        <p>SCINTILLA</p>
+    </footer>
+    
+    <script>
+        function handleFormSubmit(event) {
+            // ป้องกันการโหลดหน้าใหม่ของเบราว์เซอร์
+            event.preventDefault(); 
+            
+            // ดึงค่าจากฟอร์ม
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const message = document.getElementById('message').value;
+
+            // แสดงข้อความยืนยัน (ตัวอย่าง)
+            alert(`
+                ส่งข้อความสำเร็จแล้วค่ะ!
+                ------------------------
+                ชื่อ: ${name}
+                เบอร์โทร: ${phone}
+                ข้อความ: "${message.substring(0, 50)}..."
+                ------------------------
+                ทีมงานจะติดต่อกลับโดยเร็วที่สุด ขอบคุณค่ะ
+            `);
+            
+            // รีเซ็ตฟอร์มหลังจากส่ง
+            document.getElementById('contactForm').reset();
+            
+            // ในระบบจริง คุณจะทำการส่งข้อมูลไปยังเซิร์ฟเวอร์ที่นี่
+            return false; // ป้องกันการส่งแบบฟอร์มปกติ
+        }
+    </script>
+</body>
+</html>

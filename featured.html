@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สินค้าแนะนำ |SCINTILLA</title>
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+</head>
+<body>
+    <header>
+        <div class="logo">SCINTILLA</div>
+        <nav>
+            <a href="index.html" class="nav-button">หน้าหลัก</a>
+            <a href="featured.html" class="nav-button active">สินค้าแนะนำ</a> 
+            <a href="promo.html" class="nav-button">สินค้าโปรโมชั่น</a>
+            <a href="contact.html" class="nav-button">ติดต่อเรา</a>
+        </nav>
+    </header>
+
+    <section class="main-content">
+        <h2>✨ สินค้าแนะนำยอดนิยม</h2>
+        <div class="ring-gallery">
+            <div class="ring-card">
+                <a href="#"><img src="https://merii.co.th/cdn/shop/files/221R0572-01_1-Silver-6mm-Princess-Cut-CZ-Solitaire-Ring_4725cd52-cac0-4d6e-bd55-1aee6abaf295.jpg?v=1756694846&width=1080" alt="แหวนเพชรเม็ดเดี่ยว"></a>
+                <div class="product-info">
+                    <h3>The Classic Solitaire</h3>
+                    <p>ความสง่างามเหนือกาลเวลา</p>
+                    <p class="product-price">79,000 บาท</p>
+                    <button class="buy-button" onclick="openModal('Classic Solitaire', '79,000 บาท')">สั่งซื้อสินค้า</button>
+                </div>
+            </div>
+            <div class="ring-card">
+                <a href="#"><img src="https://www.frostnyc.com/cdn/shop/products/1029E-ellip-W_1440x.png?v=1677628971" alt="แหวนเพชรล้อม"></a>
+                <div class="product-info">
+                    <h3>Halo Diamond Ring</h3>
+                    <p>เปล่งประกายเจิดจรัสกว่าที่เคย</p>
+                    <p class="product-price">125,000 บาท</p>
+                    <button class="buy-button" onclick="openModal('Halo Diamond Ring', '125,000 บาท')">สั่งซื้อสินค้า</button>
+                </div>
+            </div>
+            <div class="ring-card">
+                <a href="#"><img src="https://media.nggjewellery.com/web/Models/JR002121.DW00M01/JR002121.DW00M01_03.png" alt="แหวนเพชรรอบวง"></a>
+                <div class="product-info">
+                    <h3>Eternity Diamond Band</h3>
+                    <p>สัญลักษณ์แห่งความรักอันเป็นนิรันดร์</p>
+                    <p class="product-price">45,500 บาท</p>
+                    <button class="buy-button" onclick="openModal('Eternity Diamond Band', '45,500 บาท')">สั่งซื้อสินค้า</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>SCINTILLA</p>
+    </footer>
+
+    <div id="ringModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" onclick="closeModal()">&times;</span>
+            <h3 id="modalTitle">รายละเอียดสินค้าและขนาดแหวน</h3>
+            
+            <p style="font-size:1.2em;">ราคา: <span id="modalPrice" style="color:#b80000;"></span></p>
+            
+            <div class="size-selector">
+                <label for="ringSize" style="display:block; text-align:left; margin-bottom: 5px;">**เลือกขนาดแหวน (Ring Size):**</label>
+                <select id="ringSize">
+                    <option value="">-- โปรดเลือกขนาด --</option>
+                    <option value="48">48 (US 4.5)</option>
+                    <option value="50">50 (US 5.5)</option>
+                    <option value="52">52 (US 6)</option>
+                    <option value="54">54 (US 7)</option>
+                    <option value="56">56 (US 7.5)</option>
+                    <option value="58">58 (US 8.5)</option>
+                </select>
+            </div>
+            
+            <button class="checkout-button" onclick="processCheckout()">ดำเนินการชำระเงิน</button>
+        </div>
+    </div>
+
+    <script>
+        // ฟังก์ชันเปิดป๊อปอัป
+        function openModal(title, price) {
+            document.getElementById('modalTitle').textContent = 'สั่งซื้อ: ' + title;
+            document.getElementById('modalPrice').textContent = price;
+            document.getElementById('ringModal').style.display = 'block';
+            document.getElementById('ringSize').value = ''; // รีเซ็ตค่าเลือก
+        }
+
+        // ฟังก์ชันปิดป๊อปอัป
+        function closeModal() {
+            document.getElementById('ringModal').style.display = 'none';
+        }
+
+        // ฟังก์ชันดำเนินการชำระเงิน (ตัวอย่าง)
+        function processCheckout() {
+            const selectedSize = document.getElementById('ringSize').value;
+            const item = document.getElementById('modalTitle').textContent;
+            
+            if (selectedSize === "") {
+                alert("กรุณาเลือกขนาดแหวนก่อนดำเนินการชำระเงินค่ะ");
+                return;
+            }
+            
+            alert(`สินค้า: ${item}\nขนาดที่เลือก: ${selectedSize}\n\n**ดำเนินการไปยังหน้าชำระเงิน (ขั้นตอนถัดไปในระบบจริง)**`);
+            closeModal();
+        }
+        
+        // ปิดป๊อปอัปเมื่อคลิกนอกพื้นที่
+        window.onclick = function(event) {
+            const modal = document.getElementById('ringModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สินค้าโปรโมชั่น | SCINTILLA</title>
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+</head>
+<body>
+    <header>
+        <div class="logo">SCINTILLA</div>
+        <nav>
+            <a href="index.html" class="nav-button">หน้าหลัก</a>
+            <a href="featured.html" class="nav-button">สินค้าแนะนำ</a> 
+            <a href="promo.html" class="nav-button active">สินค้าโปรโมชั่น</a>
+            <a href="contact.html" class="nav-button">ติดต่อเรา</a>
+        </nav>
+    </header>
+
+    <section class="main-content">
+        <h2>🔥 สินค้าโปรโมชั่นพิเศษ (Limited Time)</h2>
+        <div class="ring-gallery">
+            <div class="ring-card">
+                <a href="#"><img src="https://inwfile.com/s-cs/90sl0a.jpg" alt="แหวนลดราคา"></a>
+                <div class="product-info">
+                    <h3>ส่วนลด 40% ทุกรุ่น</h3>
+                    <p>เฉพาะเดือนนี้เท่านั้น</p>
+                    <p class="product-price">35,400 บาท</p>
+                    <button class="buy-button" onclick="openModal('ส่วนลด 40% ทุกรุ่น', '35,400 บาท')">สั่งซื้อสินค้า</button>
+                </div>
+            </div>
+            <div class="ring-card">
+                <a href="#"><img src="https://shop-image.readyplanet.com/f0b3zX5UfZG_M3BPVJqo4lGpBUk=/aa6bb3d7e7d747dcafe223d61c539f2e" alt="แหวนซื้อ 1 แถม 1"></a>
+                <div class="product-info">
+                    <h3>ซื้อ 1 แถม 1 (แหวนคู่)</h3>
+                    <p>ดีลสำหรับคู่รัก</p>
+                    <p class="product-price">58,000 บาท</p>
+                    <button class="buy-button" onclick="openModal('ซื้อ 1 แถม 1 (แหวนคู่)', '58,000 บาท')">สั่งซื้อสินค้า</button>
+                </div>
+            </div>
+            <div class="ring-card">
+                <a href="#"><img src="https://f.ptcdn.info/566/080/000/ruee5aupf8K2C9Ul6Kr-o.jpg" alt="แหวนพร้อมของแถม"></a>
+                <div class="product-info">
+                    <h3>ฟรีกล่องเครื่องประดับหรู</h3>
+                    <p>เมื่อซื้อ 30,000 บาทขึ้นไป</p>
+                    <p class="product-price">88,900 บาท</p>
+                    <button class="buy-button" onclick="openModal('ฟรีกล่องเครื่องประดับหรู', '88,900 บาท')">สั่งซื้อสินค้า</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>SCINTILLA</p>
+    </footer>
+
+    <div id="ringModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" onclick="closeModal()">&times;</span>
+            <h3 id="modalTitle">รายละเอียดสินค้าและขนาดแหวน</h3>
+            
+            <p style="font-size:1.2em;">ราคา: <span id="modalPrice" style="color:#b80000;"></span></p>
+            
+            <div class="size-selector">
+                <label for="ringSize" style="display:block; text-align:left; margin-bottom: 5px;">**เลือกขนาดแหวน (Ring Size):**</label>
+                <select id="ringSize">
+                    <option value="">-- โปรดเลือกขนาด --</option>
+                    <option value="48">48 (US 4.5)</option>
+                    <option value="50">50 (US 5.5)</option>
+                    <option value="52">52 (US 6)</option>
+                    <option value="54">54 (US 7)</option>
+                    <option value="56">56 (US 7.5)</option>
+                    <option value="58">58 (US 8.5)</option>
+                </select>
+            </div>
+            
+            <button class="checkout-button" onclick="processCheckout()">ดำเนินการชำระเงิน</button>
+        </div>
+    </div>
+
+    <script>
+        function openModal(title, price) {
+            document.getElementById('modalTitle').textContent = 'สั่งซื้อ: ' + title;
+            document.getElementById('modalPrice').textContent = price;
+            document.getElementById('ringModal').style.display = 'block';
+            document.getElementById('ringSize').value = '';
+        }
+
+        function closeModal() {
+            document.getElementById('ringModal').style.display = 'none';
+        }
+
+        function processCheckout() {
+            const selectedSize = document.getElementById('ringSize').value;
+            const item = document.getElementById('modalTitle').textContent;
+            
+            if (selectedSize === "") {
+                alert("กรุณาเลือกขนาดแหวนก่อนดำเนินการชำระเงินค่ะ");
+                return;
+            }
+            
+            alert(`สินค้า: ${item}\nขนาดที่เลือก: ${selectedSize}\n\n**ดำเนินการไปยังหน้าชำระเงิน (ขั้นตอนถัดไปในระบบจริง)**`);
+            closeModal();
+        }
+        
+        window.onclick = function(event) {
+            const modal = document.getElementById('ringModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>
